@@ -41,6 +41,7 @@
     .hero h1 span { display:block; }
     .lede { max-width:35rem; margin:2.1rem 0 1.5rem; font-size:clamp(1.1rem,1.35vw,1.3rem); }
     .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.8rem 1.2rem; }
+    .hero-note { margin-top:1rem; font-size:.95rem; }
     .chain { position:absolute; z-index:-1; right:-4vw; bottom:-9.5rem; width:min(57vw,880px); height:auto; pointer-events:none; }
     .strip { background:var(--yellow); color:var(--ink); padding:1rem 0; }
     .strip ul { list-style:none; display:flex; gap:.5rem 1.5rem; flex-wrap:wrap; justify-content:space-between; padding:0; font-weight:800; }
@@ -53,8 +54,26 @@
     .dark .checks p { color:#dadada; }
     .formats { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .formats article { border:2px solid var(--ink); border-radius:1.25rem; padding:1.35rem; }
+    .inventory,.press-panel { margin-top:2.25rem; border-radius:1.35rem; padding:clamp(1.4rem,4vw,3.3rem); }
+    .inventory { background:var(--yellow); }
+    .inventory-list { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:1.4rem; padding:0; list-style:none; }
+    .inventory-list li { border-top:1px solid #0a0a0a65; padding:.7rem 0; }
+    .inventory-list strong { display:block; }
+    .press-panel { background:var(--blue); color:white; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); align-items:center; gap:1.6rem; }
+    .press-panel p { margin:.65rem 0 1rem; }
+    .press-panel ul { padding-left:1.35rem; }
+    .press-panel li + li { margin-top:.45rem; }
+    .dashboard { padding:clamp(2.5rem,5vw,5rem) 0; border-bottom:1px solid #393939; }
+    .metrics { margin:1.7rem 0 .75rem; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .metrics div { display:flex; flex-direction:column; padding:1.05rem 1.2rem; border-top:1px solid #6e6e6e; border-bottom:1px solid #6e6e6e; }
+    .metrics div + div { border-left:1px solid #6e6e6e; }
+    .metrics dt { color:#e2e2e2; }
+    .metrics dd { order:-1; color:var(--yellow); font:900 clamp(3.6rem,8vw,7rem)/.95 var(--display); margin:0 0 .35rem; }
+    .fine-print { font-size:.96rem; }
+    .dark .fine-print { color:#dedede; }
     .process { background:var(--blue); color:#fff; }
     .steps { grid-template-columns:repeat(4,minmax(0,1fr)); padding:0; list-style:none; }
+    .process-action { margin-top:1.35rem; }
     .cards { align-items:stretch; }
     .card { display:flex; flex-direction:column; border:2px solid var(--ink); border-radius:1.3rem; padding:clamp(1.1rem,2.2vw,2rem); }
     .card.featured { background:var(--blue); border-color:var(--blue); color:white; }
@@ -66,14 +85,47 @@
     .card .pill { align-self:flex-start; margin-top:1rem; }
     .common { margin:1.3rem 0 0; font-size:1.03rem; max-width:62rem; }
     details { border-bottom:1px solid #686868; padding:1rem 0; }
-    details:first-of-type { border-top:1px solid #686868; margin-top:1.8rem; }
+    details:first-of-type { border-top:1px solid #686868; }
     summary { cursor:pointer; font-size:1.25rem; font-weight:700; }
     details p { margin-top:.5rem; max-width:48rem; color:#dadada; }
-    .closing { background:var(--yellow); }
-    .closing .pill { margin-top:1.4rem; }
+    .faq-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.8rem; margin-top:2rem; }
+    .faq-group h3 { margin-bottom:1rem; color:var(--yellow); }
+    .services { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:2rem; }
+    .service { display:flex; flex-direction:column; gap:.75rem; border:2px solid var(--ink); border-radius:1.25rem; padding:1.1rem; }
+    .service h3 { font-size:clamp(2rem,3vw,2.7rem); }
+    .service p { flex:1; }
+    .service .pill { align-self:flex-start; }
+    .service-art { display:flex; justify-content:space-between; align-items:center; gap:.65rem; min-height:5.2rem; overflow:hidden; border-radius:.65rem; padding:0 .85rem; color:white; background:var(--blue); }
+    .service-art .mark { flex:none; transform:rotate(-24deg); }
+    .service:nth-child(even) .service-art { background:var(--yellow); }
+    .service:nth-child(even) .service-art .mark::before { border-color:var(--ink); }
+    .service:nth-child(even) .service-art .mark::after { border-color:var(--blue); }
+    .service-art::after { content:''; width:62%; height:2.2rem; opacity:.55; border-top:2px solid currentColor; border-bottom:2px solid currentColor; transform:skew(-28deg) translateX(.5rem); }
+    .service:nth-child(even) .service-art::after { color:var(--ink); }
+    .service:nth-child(3n) .service-art::after { transform:skew(13deg) rotate(-12deg) translateX(.5rem); border-bottom-style:dashed; }
+    .service:nth-child(3n + 1) .service-art::after { border-top-style:dashed; }
+    .review-reference { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.8rem 1.5rem; margin-top:2.15rem; padding-top:1.2rem; border-top:1px solid #b0b0b0; }
+    .review-reference p { font-weight:800; }
+    .review-links { display:flex; gap:.65rem 1.25rem; flex-wrap:wrap; }
+    .review-links a { display:inline-flex; align-items:center; justify-content:center; background:var(--ink); color:white; min-height:3rem; padding:.45rem .75rem; border-radius:.5rem; }
+    .review-links img { width:auto; max-width:9.5rem; height:1.95rem; object-fit:contain; }
+    .closing { padding-top:0; }
+    .closing-panel { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.55fr); overflow:hidden; position:relative; isolation:isolate; background:var(--ink); color:white; border-radius:1.5rem; padding:clamp(1.5rem,5vw,4.5rem); }
+    .closing-panel h2 { font-size:clamp(3.35rem,7.5vw,7.2rem); }
+    .closing-panel .hero-actions { margin-top:1.5rem; }
+    .pill.outline { color:white; background:transparent; border:1px solid white; }
+    .pill.outline:hover { background:#ffffff1c; }
+    .closing-points { display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; margin-top:1.25rem; padding:0; list-style:none; font-weight:700; }
+    .closing-points li::before { content:'✓'; color:var(--yellow); margin-right:.33rem; }
+    .closing-chain { position:absolute; z-index:-1; width:min(44%,560px); height:auto; bottom:-32%; right:-4%; opacity:.82; pointer-events:none; }
     footer { background:var(--ink); color:white; padding:1.25rem 0; font-size:.95rem; }
     footer .inner { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.65rem 1.4rem; }
-    @media (max-width:930px) { .top nav { display:none; } .steps { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:930px) {
+      .top nav { display:none; }
+      .steps,.services { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .faq-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .closing-chain { bottom:-16%; }
+    }
     @media (max-width:690px) {
       .inner { width:calc(100% - 2rem); }
       .top { gap:.65rem; }
@@ -85,6 +137,13 @@
       .chain { width:75vw; right:-12vw; bottom:-5.5rem; }
       .grid { grid-template-columns:1fr; }
       .strip ul { display:grid; grid-template-columns:1fr 1fr; }
+      .press-panel,.faq-grid,.closing-panel { grid-template-columns:1fr; }
+      .metrics { grid-template-columns:1fr; }
+      .metrics div { padding-inline:0; }
+      .metrics div + div { border-left:0; border-top:0; }
+      .metrics dd { font-size:3.9rem; }
+      .closing-chain { width:60%; right:-18%; bottom:-12%; opacity:.25; }
+      .closing-panel .section-text { max-width:24rem; }
     }
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
@@ -94,18 +153,28 @@
   <header class="hero">
     <div class="inner top">
       <a class="wordmark" href="https://igamingpublishers.com/" aria-label="iGamingPublishers home"><span class="mark" aria-hidden="true"></span>iGamingPublishers</a>
-      <nav aria-label="On this page"><a href="#placements">Placements</a><a href="#checks">Checks</a><a href="#process">One order</a><a href="#packages">Prices</a><a href="#faq">Questions</a></nav>
+      <nav aria-label="On this page"><a href="#placements">Publishers</a><a href="#checks">Vetting</a><a href="#pr">iGaming PR</a><a href="#packages">Packages</a><a href="#faq">FAQs</a></nav>
       <a class="pill" href="https://igamingpublishers.com/signup">Create free account</a>
     </div>
     <div class="inner hero-copy">
-      <h1><span>iGaming link building.</span><span>Checked by hand.</span></h1>
-      <p class="lede">Guest posts and link insertions for casinos, sportsbooks and affiliates, on independently run sites that accept iGaming content.</p>
+      <h1><span>iGaming link building.</span><span>Direct publisher access.</span></h1>
+      <p class="lede"><strong>Direct access to 30,000+ iGaming publishers.</strong> Place guest posts and contextual links on independently run sites with real search traffic. We match casinos, sportsbooks and affiliates with publishers that cover their markets.</p>
       <div class="hero-actions"><a class="pill" href="#packages">Compare the three packages</a><a href="https://igamingpublishers.com/packages#check-your-site">Check my site</a></div>
+      <p class="hero-note">Proposed inventory figure for this demo. Confirm market coverage and availability with your shortlist.</p>
     </div>
     <img class="chain" src="https://links.igamingpublishers.pages.dev/_next/static/media/chain.2k0dthvgbszag.webp" alt="" fetchpriority="high">
   </header>
-  <div class="strip"><ul class="inner"><li>Six publisher checks</li><li>Zero PBNs</li><li>Live-link monitoring</li><li>12-month package replacement</li></ul></div>
+  <div class="strip"><ul class="inner"><li>Verified organic traffic</li><li>PBN-free by default</li><li>Country and language matching</li><li>Live-link monitoring</li><li>Replacement cover</li></ul></div>
   <main id="main">
+    <section class="dashboard dark" aria-labelledby="campaign-stats"><div class="inner">
+      <h2 id="campaign-stats">Casino link building by the numbers.</h2>
+      <dl class="metrics">
+        <div><dt>Websites screened for publisher quality</dt><dd>50K</dd></div>
+        <div><dt>Backlink placements delivered</dt><dd>4,000</dd></div>
+        <div><dt>In campaign spend managed</dt><dd>$2M USD</dd></div>
+      </dl>
+      <p class="fine-print">Campaign figures shown for this service-page preview.</p>
+    </div></section>
     <section class="section" id="placements"><div class="inner">
       <h2>Two ways to place a link.</h2>
       <p class="section-text">Tell us whether you cover casino and slots, sports betting, poker, bingo or esports. For market-specific campaigns, brief us on the country, language and pages you want to promote.</p>
@@ -113,9 +182,33 @@
         <article><h3>Guest posts</h3><p>A new article written for the publisher’s audience, with your link in the body of the piece. The three fixed-price campaigns include article writing.</p></article>
         <article><h3>Link insertions</h3><p>A contextual placement in an existing relevant article. Ask about insertions when you send a brief or request a custom campaign.</p></article>
       </div>
+      <div class="inventory">
+        <h3>Inside our casino publisher inventory.</h3>
+        <p class="section-text">Our broader database covers 50,000 screened websites with organic traffic. The iGaming subset is where we start when building a casino or sportsbook shortlist.</p>
+        <ul class="grid inventory-list">
+          <li><strong>Licensed operators and affiliate-owned blogs</strong> Industry publications that cover casino products, operators, game launches and player guides.</li>
+          <li><strong>Gambling blogs by country and language</strong> The UK, US, Germany, India, Canada, the Philippines, Japan, Brazil, Australia and 70+ additional markets, subject to publisher availability.</li>
+          <li><strong>Crypto casinos and emerging markets</strong> Placements for blockchain gaming and crypto casino topics, subject to the publisher’s acceptance criteria and applicable market requirements.</li>
+          <li><strong>Higher-DR news and media sites</strong> Publications with an active gambling, sports betting or casino editorial section.</li>
+        </ul>
+        <p class="fine-print">The broader inventory figures are for this preview. The <a href="https://igamingpublishers.com/packages">live package page</a> currently lists 150+ hand-vetted iGaming publishers.</p>
+      </div>
+      <div class="press-panel" id="pr">
+        <div>
+          <h3>iGaming PR and press release placements.</h3>
+          <p>Get a dedicated PR package for a casino launch, sportsbook announcement, supplier partnership or market expansion. We shortlist outlets that cover your story and accept your announcement through their publishing arrangements.</p>
+          <a class="pill" href="mailto:care@igamingpublishers.com?subject=iGaming%20PR%20package%20enquiry">Request the iGaming PR package</a>
+        </div>
+        <ul>
+          <li>Curated iGaming press shortlist by market and topic</li>
+          <li>Confirmed publishing route and sponsorship status for each placement</li>
+          <li>Scope, delivery window, and live URLs agreed for the campaign</li>
+        </ul>
+      </div>
     </div></section>
     <section class="section dark" id="checks"><div class="inner">
-      <h2>Six checks before listing.</h2>
+      <h2>20+ signals behind every shortlist.</h2>
+      <p class="section-text">We score publishers on traffic, editorial fit and link quality. PBNs are excluded from the standard service. We only discuss them if you explicitly ask.</p>
       <div class="grid checks">
         <article><h3>Ownership</h3><p>We identify who runs the site and can contact them directly.</p></article>
         <article><h3>Organic traffic</h3><p>We review trends and where visitors come from.</p></article>
@@ -129,10 +222,11 @@
       <h2>From brief to live links.</h2>
       <ol class="grid steps">
         <li><h3>Send your brief</h3><p>Share your site, target pages and markets.</p></li>
-        <li><h3>Approve the plan</h3><p>Review the publisher shortlist, anchors and topics.</p></li>
-        <li><h3>We write and place</h3><p>Our writers prepare articles for the selected publishers.</p></li>
+        <li><h3>Review the opportunities</h3><p>On Dominate or a scoped custom campaign, we analyse competitor backlinks and flag relevant referring domains we can approach. Review the proposed publishers, anchors and topics before outreach.</p></li>
+        <li><h3>We pitch, write and place</h3><p>We contact relevant publishers directly and prepare articles around the agreed topic and link.</p></li>
         <li><h3>Get your report</h3><p>See live URLs, DR, traffic estimates and anchor text. We monitor placements after delivery.</p></li>
       </ol>
+      <a class="pill process-action" href="https://igamingpublishers.com/contact?package=custom">Request a publisher shortlist</a>
     </div></section>
     <section class="section" id="packages"><div class="inner">
       <h2>Three campaign packages.</h2>
@@ -143,16 +237,76 @@
         <article class="card"><h3>Dominate</h3><p class="audience">Established brands and affiliate networks</p><p class="price">$3,399</p><p class="price-note">20 links · $169.95 per link · 21–30 days</p><ul><li>6 links on DR 50–59 sites with 5,000+ visits</li><li>8 links on DR 60–69 sites with 10,000+ visits</li><li>6 links on DR 70+ sites with 10,000+ visits</li><li>Market matching, dedicated manager and competitor link-gap analysis</li></ul><a class="pill" href="https://igamingpublishers.com/app/packages/dominate">Order Dominate</a></article>
       </div>
       <p class="common">Every package includes articles by iGaming writers, target and anchor planning, placements on distinct domains, live-link monitoring and 12-month replacement. <a href="https://igamingpublishers.com/packages">Read the live package terms.</a></p>
+      <p class="common"><strong>Proposed lifetime replacement for custom campaigns.</strong> If lifetime cover is included in your written agreement, a removed link is replaced with a placement of equivalent agreed value. The agreement specifies the eligibility and replacement criteria.</p>
     </div></section>
     <section class="section dark" id="faq"><div class="inner">
-      <h2>Good questions.</h2>
-      <details><summary>Can I choose the target market?</summary><p>Scale and Dominate include publisher matching for your target markets. Share your country and language mix in the brief so the team can confirm availability.</p></details>
-      <details><summary>Can I review the placements first?</summary><p>The package workflow includes review of the shortlist, anchors and article topics before writing and placement.</p></details>
-      <details><summary>What if a link drops?</summary><p>The live package terms include free replacement for 12 months. Check the package page for the applicable conditions.</p></details>
-      <details><summary>What link attributes apply?</summary><p>The live packages list do-follow placements. Google recommends qualifying paid placements with sponsored or nofollow. Discuss publisher disclosure and link attributes when you approve the plan.</p></details>
-      <details><summary>What if I need several markets or insertion-only placements?</summary><p>Ask for a custom campaign if you need link insertions, a multilingual shortlist, premium news publishers or 30 or more placements.</p></details>
+      <h2>iGaming link building FAQs.</h2>
+      <div class="faq-grid">
+        <div class="faq-group">
+          <h3>Publishers and markets</h3>
+          <details><summary>Do you work with casinos, sportsbooks and affiliates?</summary><p>Yes. Tell us which casino, betting, poker, bingo or esports pages you want to promote. We match the offer and audience to a publisher that accepts it.</p></details>
+          <details><summary>Can I choose specific countries?</summary><p>Scale and Dominate include target-market matching. Share your priority countries with the team so we can confirm publisher availability before you order.</p></details>
+          <details><summary>Can you target a language within a country?</summary><p>Yes. Share the publication language alongside the country, such as Brazilian Portuguese or Canadian French. Ask for a custom shortlist if you need multiple languages.</p></details>
+          <details><summary>Can you source blogs for a specific US state?</summary><p>Send the state, product and target page. We check what publishers actually cover and whether they accept your offer before proposing a placement.</p></details>
+          <details><summary>How do you check whether publishers have real traffic?</summary><p>We review organic traffic estimates, ranking keywords, audience geography and traffic trends alongside the publication’s editorial activity.</p></details>
+          <details><summary>How is DR used for casino backlinks?</summary><p>Domain Rating measures the strength of a site’s backlink profile. We use the package’s DR band alongside traffic, topical fit and editorial quality when assessing each publisher.</p></details>
+          <details><summary>Are private blog networks included?</summary><p>The standard shortlist excludes PBNs. We only discuss private networks if you specifically ask.</p></details>
+          <details><summary>Do you accept crypto casino campaigns?</summary><p>Share the product, target countries and destination URL. We check whether suitable publishers cover crypto gaming and accept that category and destination.</p></details>
+        </div>
+        <div class="faq-group">
+          <h3>Placements and PR</h3>
+          <details><summary>What is the difference between a guest post and a link insertion?</summary><p>A guest post puts your link in a new article. An insertion adds a relevant link to an existing article, subject to publisher approval.</p></details>
+          <details><summary>Can I use a bonus, review or odds page as a target?</summary><p>Include the exact URLs in your brief. Acceptance can differ by publisher and by page type, especially for bonus offers or odds pages.</p></details>
+          <details><summary>Can I approve publishers before placement?</summary><p>Yes. The package workflow includes a review of the shortlist, proposed anchors and article topics before writing and placement.</p></details>
+          <details><summary>Can you take my existing referring domains off the shortlist?</summary><p>Send your exclusion list with the brief. The packages use distinct domains within an order, and any exclusions across previous campaigns can be checked during planning.</p></details>
+          <details><summary>Do your writers know casino and sportsbook topics?</summary><p>The fixed packages include writing briefed for the publisher’s audience, topic and target link. Share any house terminology or product information that the writer should use.</p></details>
+          <details><summary>How do you choose anchor text for casino content?</summary><p>We propose anchors that fit the target page and make sense in the article, then review them with you. The publisher can request changes to fit its editorial policy.</p></details>
+          <details><summary>Can you distribute an iGaming press release?</summary><p>Yes, as a separately scoped PR package. We confirm the outlet shortlist, story, publishing route and delivery expectations in the quote.</p></details>
+          <details><summary>Can I request a news site with a casino section?</summary><p>Yes. Share your target publication or the type of coverage you need. We check its casino coverage, acceptance rules, availability and publishing terms.</p></details>
+        </div>
+        <div class="faq-group">
+          <h3>Pricing and delivery</h3>
+          <details><summary>Are the casino link building packages subscriptions?</summary><p>Launch, Scale and Dominate are one-time campaigns priced in USD. You can order another campaign when you need one.</p></details>
+          <details><summary>How quickly can a casino campaign go live?</summary><p>The listed delivery windows are 10–14 days for Launch, 14–21 days for Scale and 21–30 days for Dominate. A custom quote specifies timing for specialist publishers or PR.</p></details>
+          <details><summary>What comes in the placement report?</summary><p>The report includes the live article URL, anchor text, publisher DR and estimated organic traffic. The package includes monitoring after delivery.</p></details>
+          <details><summary>What if a placement is removed or deindexed?</summary><p>Under the live package terms, links removed, deindexed or switched to nofollow within 12 months qualify for a free equal-or-better replacement.</p></details>
+          <details><summary>Can I request a lifetime link replacement guarantee?</summary><p>Lifetime replacement is a proposed custom term for this demo. An eligible placement removed during the agreed cover would be replaced with one of equivalent agreed value. Ask for the terms in writing.</p></details>
+          <details><summary>What link attributes are used on paid placements?</summary><p>Attributes depend on the publisher and placement type. We confirm them during approval. Google asks publishers to qualify paid links with <code>rel="sponsored"</code> or <code>rel="nofollow"</code>.</p></details>
+          <details><summary>Can you find sites that already link to my competitors?</summary><p>Dominate includes a competitor link-gap review. We look at relevant referring domains, identify prospects worth pitching and check which ones might accept outreach.</p></details>
+          <details><summary>Will casino backlinks guarantee Google rankings?</summary><p>Campaigns deliver agreed placements. Search rankings depend on factors that also include your content, site performance and competition.</p></details>
+        </div>
+      </div>
     </div></section>
-    <section class="section closing"><div class="inner"><h2>Tell us what you’re building.</h2><p class="section-text">Share your site, target markets and the placements you need.</p><a class="pill ink" href="https://igamingpublishers.com/contact?package=custom">Request a custom quote</a></div></section>
+    <section class="section" id="other-services"><div class="inner">
+      <h2>Explore other services.</h2>
+      <div class="grid services">
+        <article class="service"><div class="service-art" aria-hidden="true"><span class="mark"></span></div><h3>Adult link building</h3><p>Outreach to publishers that accept adult topics and cover the audience you want to reach.</p><a class="pill" href="mailto:care@igamingpublishers.com?subject=Adult%20link%20building">Ask about adult links</a></article>
+        <article class="service"><div class="service-art" aria-hidden="true"><span class="mark"></span></div><h3>Crypto link building</h3><p>Placements for blockchain products, crypto platforms and crypto gaming on relevant publications.</p><a class="pill" href="mailto:care@igamingpublishers.com?subject=Crypto%20link%20building">Ask about crypto links</a></article>
+        <article class="service"><div class="service-art" aria-hidden="true"><span class="mark"></span></div><h3>Insurance link building</h3><p>Editorial outreach for brokers, comparison sites and insurers across finance and insurance topics.</p><a class="pill" href="mailto:care@igamingpublishers.com?subject=Insurance%20link%20building">Ask about insurance links</a></article>
+        <article class="service"><div class="service-art" aria-hidden="true"><span class="mark"></span></div><h3>Pharmacy link building</h3><p>Links for pharmacy and health brands through publications that accept the topic and destination.</p><a class="pill" href="mailto:care@igamingpublishers.com?subject=Pharmacy%20link%20building">Ask about pharmacy links</a></article>
+        <article class="service"><div class="service-art" aria-hidden="true"><span class="mark"></span></div><h3>CBD link building</h3><p>Publisher outreach for CBD brands, with attention to editorial policies and target markets.</p><a class="pill" href="mailto:care@igamingpublishers.com?subject=CBD%20link%20building">Ask about CBD links</a></article>
+        <article class="service"><div class="service-art" aria-hidden="true"><span class="mark"></span></div><h3>Forex link building</h3><p>Contextual placements for FX platforms and education sites on trading and finance publications.</p><a class="pill" href="mailto:care@igamingpublishers.com?subject=Forex%20link%20building">Ask about forex links</a></article>
+        <article class="service"><div class="service-art" aria-hidden="true"><span class="mark"></span></div><h3>Sports betting backlinks</h3><p>Links for sportsbooks, odds sites and betting affiliates on sports and betting publications.</p><a class="pill" href="https://igamingpublishers.com/sports-betting-seo">Explore sportsbook SEO</a></article>
+      </div>
+      <aside class="review-reference" aria-label="MeUp competitor review profiles">
+        <p>Competitor reference · MeUp reviews</p>
+        <div class="review-links">
+          <a href="https://share.google/G2JLFIK7s7mwODFM4"><img src="https://meup.com/_astro/rating-google.mUop74ZE_Z19s88p.webp" alt="Read MeUp’s Google reviews · 5.0 out of 5" loading="lazy"></a>
+          <a href="https://www.trustpilot.com/review/meup.com"><img src="https://meup.com/_astro/rating-trustpilot.DHDK5t8w_Z2wL1AO.webp" alt="Read MeUp’s Trustpilot reviews · 4.7 out of 5" loading="lazy"></a>
+        </div>
+      </aside>
+    </div></section>
+    <section class="section closing" aria-labelledby="closing-title"><div class="inner">
+      <div class="closing-panel">
+        <div>
+          <h2 id="closing-title">Plan your next iGaming campaign.</h2>
+          <p class="section-text">Bring your website, priority markets and budget. We’ll help you choose a package or scope a custom publisher shortlist.</p>
+          <ul class="closing-points"><li>Direct outreach</li><li>Contextual placements</li><li>Link monitoring</li></ul>
+          <div class="hero-actions"><a class="pill" href="#packages">Order a package</a><a class="pill outline" href="https://wa.me/+447441425677?text=Hi%20iGamingPublishers%20%E2%80%94%20I%27d%20like%20to%20book%20a%20strategy%20call">Book a call</a></div>
+        </div>
+        <img class="closing-chain" src="https://links.igamingpublishers.pages.dev/_next/static/media/chain.2k0dthvgbszag.webp" alt="" loading="lazy">
+      </div>
+    </div></section>
   </main>
   <footer><div class="inner"><strong>iGamingPublishers</strong><span>Service-page preview</span><a href="https://igamingpublishers.com/packages">Live packages</a></div></footer>
 </body>
