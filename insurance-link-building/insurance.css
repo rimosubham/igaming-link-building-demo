@@ -1,0 +1,37 @@
+.insurance-hero,.comparison-head,.lead-panel { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); align-items:center; gap:2rem; }
+.insurance-hero { padding-block:clamp(3rem,8vw,7rem); }
+.insurance-hero h1 { font-size:clamp(4rem,10vw,10rem); }
+.insurance-hero .drawing { width:100%; max-width:25rem; }
+.drawing { color:var(--ink); }
+.market-map { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.85rem; margin-top:2rem; }
+.market-map article { border-radius:1rem; padding:1.15rem; min-height:13rem; background:#f5f7fc; border:2px solid var(--ink); }
+.market-map article:nth-child(2) { background:var(--yellow); }
+.market-map article:nth-child(3) { background:var(--blue); color:#fff; border-color:var(--blue); }
+.market-map article:nth-child(4) { background:#e8eefc; }
+.market-map h3 { font-size:clamp(1.9rem,3vw,2.7rem); }
+.market-map p { margin-top:.7rem; }
+.lead-panel { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); border-radius:1.25rem; padding:clamp(1.5rem,5vw,4rem); background:var(--yellow); }
+.lead-panel h2 { font-size:clamp(3rem,7vw,6rem); }
+.lead-panel p { margin-top:.8rem; max-width:48rem; }
+.lead-panel .pill { margin-top:1rem; background:var(--ink); color:#fff; }
+.comparison { background:#f5f7fc; }
+.comparison-head { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:end; }
+.comparison-head .section-text { margin-left:auto; }
+.comparison-table { margin-top:2rem; overflow-x:auto; border:2px solid var(--ink); border-radius:1rem; }
+.comparison-row { display:grid; grid-template-columns:1.2fr repeat(4,minmax(11rem,1fr)); min-width:850px; }
+.comparison-row > div { padding:1rem; border-right:1px solid #0a0a0a44; border-bottom:1px solid #0a0a0a44; }
+.comparison-row > div:last-child { border-right:0; }
+.comparison-row:last-child > div { border-bottom:0; }
+.comparison-row.header { background:var(--ink); color:#fff; font-weight:800; }
+.comparison-row.header > div:first-child { color:var(--yellow); }
+.comparison-row.ours { background:var(--blue); color:#fff; }
+.comparison-row.ours > div:first-child { color:var(--yellow); font-weight:800; }
+.comparison-note { margin-top:1rem; font-size:.95rem; }
+.insurance-close .hero-actions { margin-top:1.25rem; }
+@media(max-width:930px) { .market-map { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:690px) {
+  .insurance-hero,.comparison-head,.lead-panel { grid-template-columns:1fr; gap:1rem; }
+  .insurance-hero .drawing { width:10rem; justify-self:end; }
+  .market-map { grid-template-columns:1fr; }
+  .comparison-head .section-text { margin-left:0; }
+}
