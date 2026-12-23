@@ -19,3 +19,30 @@
 .faq-section .eyebrow { color:var(--yellow); }.faq-assist { background:var(--yellow); color:var(--ink); }.faq-assist h3 { color:var(--ink); }.faq-assist .pill { background:var(--ink); color:#fff; }.faq-doodle { margin:-.5rem 0 1rem auto; width:min(90%,17rem); }.faq-assist p { max-width:28ch; }.faq-grid { margin-top:2rem; }.faq-copy h2 { max-width:8ch; }.closing-doodle { align-self:end; width:min(100%,22rem); justify-self:end; }
 @media (max-width:930px) { .forex-hero-grid,.proposal-grid,.paying-grid,.safety-grid { grid-template-columns:1fr; }.terminal-art { max-width:36rem; margin:0 auto; }.signal-grid,.strategy-grid,.region-grid,.cost-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }.route-heading,.split-heading,.cost-heading { grid-template-columns:1fr; gap:1.1rem; }.cost-heading .section-text { margin-top:0; }.closing-doodle { opacity:.5; }.services { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:690px) { .forex-hero-grid { padding-block:3rem 5rem; }.forex-hero h1 { font-size:clamp(4.3rem,16vw,7rem); }.terminal-art { box-shadow:.55rem .55rem 0 var(--yellow); }.signal-grid,.strategy-grid,.region-grid,.cost-cards,.choose-grid { grid-template-columns:1fr; }.signal-grid article,.strategy-grid article { min-height:0; }.signal-number { margin-bottom:2rem; }.choose-list article { grid-template-columns:1fr; gap:.35rem; }.proposal-steps { margin-top:1rem; }.cost-stack article { grid-template-columns:1fr; gap:.25rem; }.safety-card { margin-top:.5rem; }.closing-doodle { width:65%; }.services { grid-template-columns:1fr; } }
+
+/* Compact pass for the Forex page: tighter rhythm, shorter cards and a more editorial checklist. */
+.forex-page .section { padding-block:clamp(2.2rem,3.8vw,3.6rem); }
+.forex-page h2 { font-size:clamp(3rem,6.2vw,6.4rem); }
+.forex-page h3 { font-size:clamp(1.8rem,3.1vw,2.7rem); }
+.forex-page .signal-grid article { min-height:14rem; padding:1.15rem; }
+.forex-page .signal-number { margin-bottom:2rem; }
+.forex-page .signal-grid p { margin-top:.65rem; }
+.forex-page .choose-grid { gap:1.2rem; margin-top:2rem; }
+.forex-page .choose-feature { padding:1.35rem; }
+.forex-page .choose-feature::before { content:'↗'; display:flex; align-items:center; justify-content:center; width:4.2rem; height:4.2rem; margin-left:auto; border:2px solid var(--ink); border-radius:1rem; background:#fff; color:var(--blue); font-size:2.7rem; font-weight:800; transform:rotate(-8deg); }
+.forex-page .choose-feature h3 { font-size:clamp(2.45rem,4.2vw,4.4rem); max-width:8ch; margin:1.5rem 0 .8rem; }
+.forex-page .choose-list article { padding:.9rem 0; }
+.forex-page .choose-list h3 { font-size:clamp(1.7rem,2.7vw,2.4rem); }
+.forex-page .strategy-grid article { min-height:15rem; }
+.forex-page .strategy-icon { margin-bottom:2rem; font-size:2.5rem; }
+.forex-page .region-grid article { min-height:10.5rem; padding:1.05rem; }
+.forex-page .region-grid h3 { margin-top:1.7rem; font-size:clamp(1.7rem,2.7vw,2.3rem); }
+.forex-page .cost-cards article { min-height:17rem; padding:1.1rem; }
+.forex-page .cost-cards h3 { font-size:clamp(2rem,3vw,2.8rem); margin-top:1.8rem; }
+.forex-page .cost-cards strong { margin-top:.9rem; }
+.forex-page .cost-cards .pill { margin-top:.8rem; }
+@media (max-width:690px) {
+  .forex-page .section { padding-block:2.3rem; }
+  .forex-page .signal-number { margin-bottom:1.5rem; }
+  .forex-page .signal-grid article,.forex-page .strategy-grid article { min-height:0; }
+}
