@@ -96,7 +96,7 @@ details p { margin-top:.5rem; max-width:48rem; color:#dadada; }
 .faq-assist h3 { max-width:12ch; font-size:clamp(2.65rem,4.5vw,4.8rem); }
 .faq-assist p { max-width:27ch; margin:.8rem 0 1.2rem; }
 .faq-assist img { display:block; width:min(80%,22rem); max-height:15rem; object-fit:contain; object-position:right bottom; margin:-1rem 0 -1.5rem auto; pointer-events:none; }
-.services { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:2rem; }
+.services { grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); margin-top:2rem; }
 .service { display:flex; flex-direction:column; gap:.75rem; border:2px solid var(--ink); border-radius:1.25rem; padding:1.1rem; }
 .service h3 { font-size:clamp(2rem,3vw,2.7rem); }
 .service p { flex:1; }
